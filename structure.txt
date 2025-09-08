@@ -1,0 +1,51 @@
+secure-comm-platform/
+├── pom.xml                      # parent, dependencyManagement, pluginManagement
+├── common/
+│   ├── pom.xml
+│   └── src/main/java/com/scp/common/
+│       ├── dto/                 # MessageDTO, FileDTO, ErrorDTO...
+│       ├── security/            # JwtProps, KeyUtils, Pinning utils
+│       └── util/                # chunk, checksum, id, time
+├── auth-server/                 # Spring Authorization Server (OIDC/JWT, JWKS)
+│   ├── pom.xml
+│   └── src/main/java/com/scp/auth/
+│       ├── config/              # clients, cors, token settings, jwk source
+│       └── domain/              # user, role (optional JDBC)
+├── gateway/                     # TLS/mTLS termination, JWT resource server, routing
+│   ├── pom.xml
+│   └── src/main/
+│       ├── java/com/scp/gateway/
+│       │   ├── config/          # SSL, mTLS, ResourceServer, RouteLocator
+│       │   └── filter/          # auth filter, audit, rate-limit
+│       └── resources/
+│           ├── application.yml  # ssl: key-store/trust-store, client-auth: need
+│           └── tls/             # gateway.p12, truststore.jks (dev)
+├── chat-service/                # WS/STOMP hoặc gRPC, Redis pub/sub, Postgres
+│   ├── pom.xml
+│   └── src/main/java/com/scp/chat/
+│       ├── config/              # WebSocket, Security, Redis
+│       ├── controller/          # /ws endpoint (STOMP) hoặc gRPC service
+│       ├── service/             # message, presence, room ACL
+│       └── repo/                # JPA repositories (messages, rooms)
+├── file-service/                # Chunked upload/download, MinIO/S3
+│   ├── pom.xml
+│   └── src/main/java/com/scp/file/
+│       ├── config/              # S3 client, Security
+│       ├── controller/          # REST: /files, /chunks, /status
+│       ├── service/             # chunk store, checksum, assemble
+│       └── repo/                # metadata (files, versions, ACL)
+├── client-desktop/              # JavaFX client (mTLS + pinning + JWT)
+│   ├── pom.xml
+│   └── src/main/java/com/scp/client/
+│       ├── ui/                  # login, chat, transfer panes
+│       ├── net/                 # TLS factory, PinningTrustManager, WS client
+│       └── auth/                # OAuth2 code flow, token store/refresh
+├── infra/
+│   ├── docker-compose.yml       # postgres, redis, minio, (optional) services
+│   ├── k8s/                     # manifests/helm (prod-ready)
+│   └── scripts/
+│       ├── certs/               # CA, CSR, import chains (dev-only)
+│       └── dev.sh               # mvnd build/run helpers
+└── docs/
+    ├── ADRs/                    # quyết định kiến trúc
+    └── SECURITY.md             # hardening, cipher policy, rotation, audit
